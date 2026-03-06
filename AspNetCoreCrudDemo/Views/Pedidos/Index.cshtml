@@ -1,0 +1,257 @@
+﻿@model IEnumerable<AspNetCoreCrudDemo.Models.Pedido>
+
+@{
+    ViewData["Title"] = "Lista de Comandas";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+    /* --- Estilo "En Flor Arte" (Black & Gold) --- */
+
+    body {
+        background-color: #f4f4f4;
+    }
+
+    /* --- Hero Section --- */
+    .hero-section {
+        background: linear-gradient(180deg, #000000 0%, #1a1a1a 100%);
+        padding: 30px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        border: 1px solid #d19643;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .hero-title {
+        font-family: 'Playfair Display', serif;
+        color: #d19643;
+        font-weight: bold;
+        letter-spacing: 1px;
+        margin-bottom: 0;
+        font-size: 1.8rem;
+    }
+
+    /* --- Tarjeta de Tabla --- */
+    .table-card {
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        overflow: hidden;
+        border-top: 4px solid #d19643;
+    }
+
+    /* --- Estilos de la Tabla --- */
+    .table-custom {
+        margin-bottom: 0;
+        vertical-align: middle;
+    }
+
+        .table-custom thead {
+            background-color: #333;
+            color: white;
+        }
+
+        .table-custom th {
+            font-family: 'Segoe UI', sans-serif;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            border: none;
+            padding: 12px 15px;
+            white-space: nowrap; 
+        }
+
+        .table-custom td {
+            padding: 12px 15px;
+            vertical-align: middle;
+            border-bottom: 1px solid #eee;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .table-custom tbody tr:hover {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+
+    /* --- Botón Principal --- */
+    .btn-gold-solid {
+        background-color: #d19643;
+        color: #fff;
+        border: 1px solid #d19643;
+        border-radius: 30px;
+        padding: 8px 25px;
+        font-weight: 600;
+        transition: all 0.3s;
+        text-decoration: none;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        white-space: nowrap; /* Mantiene el texto del botón en una línea */
+    }
+
+        .btn-gold-solid:hover {
+            background-color: #b58036;
+            color: #fff;
+        }
+
+    /* --- Botones de Acción --- */
+    .btn-action-group .btn {
+        font-size: 0.8rem;
+        padding: 4px 8px;
+        margin: 0 1px;
+        border-radius: 5px;
+        white-space: nowrap;
+    }
+
+    .btn-action-edit {
+        color: #d19643;
+        border-color: #d19643;
+    }
+
+        .btn-action-edit:hover {
+            background-color: #d19643;
+            color: white;
+        }
+
+    .btn-action-details {
+        color: #333;
+        border-color: #333;
+    }
+
+        .btn-action-details:hover {
+            background-color: #333;
+            color: white;
+        }
+
+    .btn-action-delete {
+        color: #c0392b;
+        border-color: #e74c3c;
+    }
+
+        .btn-action-delete:hover {
+            background-color: #c0392b;
+            color: white;
+        }
+
+    .badge-delivery {
+        background-color: #333;
+        color: #eaddcf;
+        font-weight: normal;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+        display: inline-block;
+    }
+
+    /* Ajustes responsivos */
+    @@media (max-width: 768px) {
+        .hero-section {
+            flex-direction: column;
+            text-align: center;
+            gap: 15px;
+        }
+
+        .table-custom th, .table-custom td {
+            padding: 8px;
+        }
+    }
+</style>
+
+<div class="container mt-4 mb-5">
+
+    <div class="hero-section">
+        <h2 class="hero-title">Comandas Activas</h2>
+        <a asp-action="Crear" class="btn-gold-solid">
+            <i class="bi bi-plus-lg"></i> Nueva Comanda
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center empty-state">
+            <h4 class="mb-3">¡Todo listo!</h4>
+            No hay comandas pendientes. Crea la primera para empezar.
+        </div>
+    }
+    else
+    {
+        <div class="table-card">
+            <div class="table-responsive">
+                <table class="table table-custom">
+                    <thead>
+                        <tr>
+                            <th>No. Pedido</th>
+                            <th>Cliente</th>
+                            <th>Entrega (Día/Hora)</th>
+                            <th>Arreglo</th>
+
+                            <th class="text-center">Tipo</th>
+
+                            <th class="text-end">Total</th>
+                            <th class="text-end">Abono</th>
+                            <th class="text-end">Resta</th>
+                            <th class="text-center">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td class="fw-bold" style="color: #d19643;">
+                                    #@Html.DisplayFor(modelItem => item.PedidoNo)
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Nombre)
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-column">
+                                        <span>@item.Dia</span>
+                                        <small class="text-muted">@item.Hora</small>
+                                    </div>
+                                </td>
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.TipoArreglo)
+                                </td>
+
+                                <td class="text-center">
+                                    <span class="badge-delivery">@item.TipoEntrega</span>
+                                </td>
+
+                                <td class="text-end text-success fw-bold">
+                                    $@(item.Total + item.CostoEnvio)
+                                </td>
+                                <td class="text-end text-muted">
+                                    $@item.Abono
+                                </td>
+                                <td class="text-end text-danger fw-bold">
+                                    $@(item.Restan < 0 ? "0.00" : (item.Restan + item.CostoEnvio))
+                                </td>
+                                <td class="text-center">
+                                    <div class="btn-group btn-action-group" role="group">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary btn-action-edit">
+                                            <i class="bi bi-pencil-square"></i> Editar
+                                        </a>
+                                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary btn-action-details">
+                                            <i class="bi bi-eye-fill"></i> Detalles
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger btn-action-delete">
+                                            <i class="bi bi-trash-fill"></i> Eliminar
+                                        </a>
+                                        <a asp-action="PDF" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger btn-action-delete">
+                                            <i class="bi bi-trash-fill"></i> PDF
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,302 @@
+﻿@model AspNetCoreCrudDemo.Models.Pedido
+
+@{
+    ViewData["Title"] = "Detalles del Pedido";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+    /* --- Estilo "En Flor Arte" (Black & Gold) --- */
+
+    body {
+        background-color: #f4f4f4;
+        overflow-x: hidden;
+    }
+
+    /* --- Hero Section (Header Oscuro) --- */
+    .hero-section {
+        background: linear-gradient(180deg, #000000 0%, #1a1a1a 100%);
+        padding: 20px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        border: 1px solid #d19643;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    @@media (min-width: 768px) {
+        .hero-section {
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    }
+
+    .hero-title {
+        font-family: 'Playfair Display', serif;
+        color: #d19643;
+        font-weight: bold;
+        letter-spacing: 1px;
+        margin-bottom: 0;
+        font-size: 1.8rem;
+    }
+
+    /* --- Tarjetas (Estilo Claro) --- */
+    .card-custom {
+        background-color: #ffffff;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 1.5rem;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        margin-bottom: 20px;
+    }
+
+        .card-custom::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #d19643;
+        }
+
+    /* --- Tipografía --- */
+    .section-title {
+        font-family: 'Playfair Display', serif;
+        color: #000;
+        font-weight: bold;
+        font-size: 1.2rem;
+        margin-bottom: 1.2rem;
+        border-bottom: 2px solid #f0f0f0;
+        padding-bottom: 8px;
+    }
+
+    .label-gold {
+        color: #d19643;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        margin-bottom: 2px;
+        display: block;
+    }
+
+    .value-text {
+        color: #333;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+        font-weight: 400;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    .value-highlight {
+        font-weight: 600;
+        color: #000;
+    }
+
+    /* --- Botones --- */
+    .btn-gold, .btn-outline-gold {
+        border-radius: 30px;
+        padding: 8px 25px;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.85rem;
+        transition: all 0.3s;
+        margin-top: 10px;
+    }
+
+    @@media (min-width: 768px) {
+        .btn-gold, .btn-outline-gold {
+            margin-top: 0;
+        }
+    }
+
+    .btn-gold {
+        background-color: #d19643;
+        color: #fff;
+        border: 1px solid #d19643;
+    }
+
+        .btn-gold:hover {
+            background-color: #b58036;
+            color: #fff;
+        }
+
+    .btn-outline-gold {
+        background-color: transparent;
+        color: #d19643;
+        border: 1px solid #d19643;
+    }
+
+        .btn-outline-gold:hover {
+            background-color: rgba(209, 150, 67, 0.1);
+            color: #d19643;
+        }
+
+    /* --- Dinero --- */
+    .money-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .total-big {
+        font-size: 1.4rem;
+        color: #27ae60;
+        font-weight: bold;
+    }
+
+    .restan-box {
+        background-color: #fff5f5;
+        border: 1px solid #ffcccc;
+        padding: 15px;
+        border-radius: 8px;
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    .restan-amount {
+        color: #c0392b;
+        font-size: 1.8rem;
+        font-weight: bold;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .badge-custom {
+        background-color: #333;
+        color: #d19643;
+        padding: 4px 10px;
+        border-radius: 15px;
+        font-size: 0.85rem;
+    }
+</style>
+
+<div class="container mt-4 mb-5">
+
+    <div class="hero-section d-flex flex-column flex-md-row text-center text-md-start">
+        <h1 class="hero-title"><i class="bi bi-card-list"></i> Detalles del Pedido</h1>
+
+        <div class="d-flex flex-column flex-sm-row gap-2 mt-3 mt-md-0">
+            <a asp-action="Edit" asp-route-id="@Model?.Id" class="btn btn-gold">
+                <i class="bi bi-pencil-square"></i> Editar
+            </a>
+            <a asp-action="Index" class="btn btn-outline-gold">
+                <i class="bi bi-arrow-left"></i> Regresar
+            </a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-12 col-lg-8">
+
+            <div class="card-custom">
+                <h5 class="section-title">Información General</h5>
+                <div class="row">
+                    <div class="col-12 col-sm-4">
+                        <span class="label-gold">No. Pedido</span>
+                        <div class="value-text value-highlight">#@Html.DisplayFor(model => model.PedidoNo)</div>
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <span class="label-gold">Cliente</span>
+                        <div class="value-text value-highlight">@Html.DisplayFor(model => model.Nombre)</div>
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <span class="label-gold">Teléfono</span>
+                        <div class="value-text">@Html.DisplayFor(model => model.Telefono)</div>
+                    </div>
+                </div>
+                <hr style="border-color: #eee;">
+                <div class="row">
+                    <div class="col-12 col-sm-4">
+                        <span class="label-gold">Fecha de Entrega</span>
+                        <div class="value-text"><i class="bi bi-calendar3"></i> @Model.Dia</div>
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <span class="label-gold">Horario</span>
+                        <div class="value-text"><i class="bi bi-clock"></i> @Model.Hora @Model.Turno</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-custom">
+                <h5 class="section-title">Composición del Arreglo</h5>
+                <div class="row">
+                    <div class="col-12 col-md-6">
+                        <span class="label-gold">Tipo de Arreglo</span>
+                        <div class="value-text">@Html.DisplayFor(model => model.TipoArreglo)</div>
+
+                        <span class="label-gold">Envoltura</span>
+                        <div class="value-text">@Html.DisplayFor(model => model.Envoltura)</div>
+
+                        <span class="label-gold">Color Arreglo</span>
+                        <div class="value-text">@Html.DisplayFor(model => model.ColorArreglo)</div>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <span class="label-gold">Flores</span>
+                        <div class="value-text">@Html.DisplayFor(model => model.ResumenFlores)</div>
+
+                        <span class="label-gold">Color Flores</span>
+                        <div class="value-text">@Html.DisplayFor(model => model.ColorFlor)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-custom">
+                <h5 class="section-title">Mensaje y Entrega</h5>
+
+                <span class="label-gold">Especificación / Mensaje</span>
+                <div class="p-3 mb-4 rounded text-break" style="background-color: #f9f9f9; border-left: 4px solid #d19643; font-style: italic;">
+                    "@Html.DisplayFor(model => model.Especificacion)"
+                </div>
+
+                <div class="row">
+                    <div class="col-12 col-sm-4">
+                        <span class="label-gold">Tipo Entrega</span>
+                        <div class="value-text"><span class="badge-custom">@Html.DisplayFor(model => model.TipoEntrega)</span></div>
+                    </div>
+                    <div class="col-12 col-sm-8">
+                        <span class="label-gold">Dirección</span>
+                        <div class="value-text text-break">@Html.DisplayFor(model => model.Direccion)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <div class="card-custom">
+                <h5 class="section-title text-center">Totales</h5>
+
+                <div class="money-row">
+                    <span class="text-muted">Costo Envío:</span>
+                    <span class="fw-bold">$@Html.DisplayFor(model => model.CostoEnvio)</span>
+                </div>
+
+                <div class="money-row mt-3">
+                    <span style="font-size: 1.1rem;">Total General:</span>
+                    <span class="total-big">$@(Model.Total + Model.CostoEnvio)</span>
+                </div>
+
+                <hr style="border-color: #d19643; opacity: 0.3;">
+
+                <div class="money-row">
+                    <span class="text-muted">Abono:</span>
+                    <span class="text-primary fw-bold">$@Html.DisplayFor(model => model.Abono)</span>
+                </div>
+
+                <div class="restan-box">
+                    <small class="text-danger text-uppercase fw-bold" style="letter-spacing: 1px;">Restan por pagar</small>
+                    <div class="restan-amount">
+                        $@(Model.Restan < 0 ? "0.00" : (Model.Restan + Model.CostoEnvio))
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

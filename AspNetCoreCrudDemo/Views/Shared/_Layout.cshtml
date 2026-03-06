@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - En Flor Arte</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AspNetCoreCrudDemo.styles.css" asp-append-version="true" />
+
+    <!-- ESTILOS DEL TEMA DE LA FLORERÍA -->
+    <style>
+        :root {
+            --flor-gold: #d19643; 
+            --flor-black: #000000;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar-custom {
+            background-color: var(--flor-black) !important;
+            border-bottom: 2px solid var(--flor-gold);
+            padding: 10px 0;
+        }
+
+        .navbar-brand {
+            color: var(--flor-gold) !important;
+            font-family: 'Georgia', serif; 
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center; /* Alinea logo y texto verticalmente */
+            gap: 10px; /* Espacio entre logo y texto */
+        }
+
+        .logo-nav {
+            height: 50px; /* Altura fija para la barra */
+            width: auto; /* Ancho automático para no deformar */
+            object-fit: contain;
+        }
+
+        .nav-link {
+            color: #eaddcf !important; 
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+            .nav-link:hover {
+                color: var(--flor-gold) !important;
+            }
+
+        /* Icono de menú hamburguesa dorado */
+        .navbar-toggler {
+            border-color: var(--flor-gold);
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='rgba(209, 150, 67, 1)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #f8f9fa;
+            border-top: 1px solid var(--flor-gold) !important;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-custom box-shadow mb-3">
+            <div class="container-fluid">
+                <!-- LOGO Y TÍTULO -->
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <img src="https://scontent.fcxl2-1.fna.fbcdn.net/v/t39.30808-6/239294128_1179334692579088_7436118940569223497_n.png?_nc_cat=100&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=Hiw4Ta3FcoUQ7kNvwFCotgB&_nc_oc=AdmTCppFxePKMQ76oQAEjn4FjdkKv5JwuTIJDVopnwKSsmq33RWl5crn2_gBLYoIM0I&_nc_zt=23&_nc_ht=scontent.fcxl2-1.fna&_nc_gid=CWQfHqF4RKm5YI4MCgFtfA&oh=00_AfgIhZ6LVaid7Oo-PmBUna1GMIAsK0xHjcdkpMVRBVe08A&oe=692D1B6F" class="logo-nav" />
+                    En Flor Arte
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Pedidos" asp-action="Index">Comandas</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <div class="container text-center">
+            &copy; 2025 - <strong style="color: #d19643;">En Flor Arte</strong> - bit by bit
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

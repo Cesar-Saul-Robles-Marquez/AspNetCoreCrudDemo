@@ -1,0 +1,201 @@
+﻿@model AspNetCoreCrudDemo.Models.Pedido
+
+@{
+    ViewData["Title"] = "Eliminar Pedido";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+    /* --- Estilo "En Flor Arte" (Black & Gold) --- */
+
+    .hero-section {
+        background: linear-gradient(180deg, #000000 0%, #1a1a1a 100%);
+        padding: 40px 20px;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        border: 1px solid #d19643;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        text-align: center;
+    }
+
+    .hero-title {
+        font-family: 'Playfair Display', serif;
+        color: #d19643;
+        font-weight: bold;
+        letter-spacing: 1px;
+        margin-bottom: 0;
+    }
+
+    .hero-subtitle {
+        color: #eaddcf;
+        font-size: 1.1rem;
+        font-weight: 300;
+        margin-top: 10px;
+    }
+
+    .card-dashboard {
+        background-color: #ffffff; /* Fondo Blanco */
+        border: 1px solid #e0e0e0; /* Borde gris suave */
+        border-radius: 12px;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+        /* Sombra suave para levantar la tarjeta del fondo */
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+    }
+
+        /* Línea decorativa superior */
+        .card-dashboard::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: #d19643; /* Línea dorada */
+        }
+
+    /* Textos y Etiquetas */
+    .label-gold {
+        color: #d19643; /* Dorado elegante */
+        font-family: 'Playfair Display', serif;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 5px;
+        margin-bottom: 8px;
+        display: block;
+        font-weight: bold;
+    }
+
+    .value-text {
+        color: #000000; /* Texto NEGRO puro */
+        font-size: 1.1rem;
+        font-weight: 400;
+        margin-bottom: 1.5rem;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .value-highlight {
+        color: #000000;
+        font-weight: bold;
+        font-size: 1.3rem;
+    }
+
+    /* Alerta */
+    .alert-custom {
+        background-color: #fff5f5; /* Rojo muy pálido */
+        border: 1px solid #ffcccc;
+        color: #c0392b; /* Rojo oscuro para el texto */
+        border-radius: 8px;
+        font-weight: 500;
+    }
+
+    /* Botones */
+    .btn-gold {
+        background-color: #d19643; /* Relleno dorado para que destaque en blanco */
+        border: 1px solid #d19643;
+        color: #ffffff; /* Texto blanco */
+        border-radius: 30px;
+        padding: 10px 30px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s;
+    }
+
+        .btn-gold:hover {
+            background-color: #b58036; /* Dorado más oscuro al hover */
+            border-color: #b58036;
+            color: #ffffff;
+            box-shadow: 0 5px 15px rgba(209, 150, 67, 0.4);
+        }
+
+    .btn-outline-dark-custom {
+        border: 1px solid #333;
+        color: #333; /* Texto negro */
+        background-color: transparent;
+        border-radius: 30px;
+        padding: 10px 30px;
+        transition: all 0.3s;
+        font-weight: 500;
+    }
+
+        .btn-outline-dark-custom:hover {
+            background-color: #333;
+            color: #fff;
+        }
+</style>
+
+<div class="container mt-5">
+
+    <div class="hero-section">
+        <h1 class="hero-title"><i class="bi bi-trash3"></i> Eliminar Comanda</h1>
+        <p class="hero-subtitle">Confirmación de seguridad</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card-dashboard">
+
+                <div class="text-center mb-4">
+                    <h3 style="color: #000; font-family: 'Playfair Display', serif; font-weight: bold;">
+                        ¿Está seguro de eliminar este pedido?
+                    </h3>
+                    <div class="alert alert-custom mt-3">
+                        <i class="bi bi-exclamation-triangle-fill"></i> Esta acción es permanente y no se puede deshacer.
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <span class="label-gold">No. Pedido</span>
+                        <div class="value-text value-highlight">#@Html.DisplayFor(model => model.PedidoNo)</div>
+
+                        <span class="label-gold">Cliente</span>
+                        <div class="value-text">@Html.DisplayFor(model => model.Nombre)</div>
+
+                        <span class="label-gold">Arreglo</span>
+                        <div class="value-text">@Html.DisplayFor(model => model.TipoArreglo)</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <span class="label-gold">Fecha de Entrega</span>
+                        <div class="value-text">
+                            <i class="bi bi-calendar3"></i> @Model.Dia <br />
+                            <small class="text-muted">(@Model.Hora - @Model.Turno)</small>
+                        </div>
+
+                        <span class="label-gold">Total (c/ Envío)</span>
+                        <div class="value-text value-highlight">
+                            $@(Model.Total + Model.CostoEnvio)
+                        </div>
+
+                        <span class="label-gold">Restante</span>
+                        <div class="value-text fw-bold" style="color: #c0392b;">
+                            $@(Model.Restan < 0 ? "0.00" : (Model.Restan + Model.CostoEnvio))
+                        </div>
+                    </div>
+                </div>
+
+                <hr style="border-color: #eee; margin: 2rem 0;">
+
+                <div class="d-flex justify-content-center gap-3">
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="Id" />
+                        <button type="submit" class="btn-gold">
+                            <i class="bi bi-check-lg"></i> Confirmar Eliminación
+                        </button>
+                    </form>
+
+                    <a asp-action="Index" class="btn btn-outline-dark-custom text-decoration-none pt-2">
+                        Cancelar
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>

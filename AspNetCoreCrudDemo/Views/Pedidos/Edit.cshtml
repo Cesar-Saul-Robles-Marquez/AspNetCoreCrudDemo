@@ -1,0 +1,396 @@
+﻿@model AspNetCoreCrudDemo.Models.Pedido
+
+@{
+    ViewData["Title"] = "Editar Pedido";
+
+    // --- Listas de Opciones Estándar (Para poder detectar valores personalizados) ---
+    var stdArreglos = new[] { "Bouquet", "Caja" };
+    var stdEnvolturas = new[] { "papel", "malla", "jarrón", "tarjeta", "yute" };
+    var stdColoresArr = new[] { "Negro", "Rosa", "Blanco", "Lila" };
+    var stdFlores = new[] { "Rosa", "Girasol", "Gerbera", "Margarita", "Clavel" };
+    var stdColoresFlor = new[] { "Roja", "Rosa claro", "Fiusha", "Blanca", "Lila" };
+    var stdEntregas = new[] { "UABC", "Villanova", "Servicio a domicilio" };
+
+    // Verifica si un checkbox debe estar marcado
+    bool IsChecked(string? baseDeDatos, string valorBusqueda)
+    {
+        if (string.IsNullOrEmpty(baseDeDatos)) return false;
+        var items = baseDeDatos.Split(", ").Select(x => x.Trim());
+        return items.Contains(valorBusqueda);
+    }
+
+    // Obtiene el texto personalizado (lo que se escribio en el campo Otro)
+    string GetCustomValue(string? baseDeDatos, string[] estandares)
+    {
+        if (string.IsNullOrEmpty(baseDeDatos)) return "";
+        var items = baseDeDatos.Split(", ").Select(x => x.Trim());
+        // Busca el primer elemento que NO esté en la lista estándar y NO sea la palabra otro
+        var custom = items.FirstOrDefault(i => !estandares.Contains(i) && i != "Otro");
+        return custom ?? "";
+    }
+}
+
+<style>
+    /* --- Estilo "En Flor Arte" (Black & Gold) --- */
+
+    /* Estilos para simular la hoja de papel */
+    .hoja-papel {
+        border: 2px solid #000;
+        padding: 25px;
+        background-color: #fff;
+        color: #000;
+        font-family: Arial, sans-serif;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .input-linea {
+        border: none;
+        border-bottom: 1px solid #000;
+        border-radius: 0;
+        padding: 0 5px;
+        outline: none;
+        background: transparent;
+        width: 100%;
+        font-weight: bold;
+    }
+
+        .input-linea:focus {
+            box-shadow: none;
+            border-bottom: 2px solid #000;
+            background: transparent;
+        }
+
+    h4, h5, label {
+        font-weight: bold;
+        color: #000;
+        margin-bottom: 5px;
+    }
+
+    .form-check {
+        min-height: 1.2rem;
+        margin-bottom: 2px;
+    }
+
+    .form-check-input {
+        border: 1px solid #000;
+        border-radius: 0;
+    }
+
+        .form-check-input:checked {
+            background-color: #000;
+            border-color: #000;
+        }
+
+    hr {
+        border-top: 2px solid #000;
+        opacity: 1;
+        margin: 15px 0;
+    }
+
+    .input-otro {
+        border: none;
+        border-bottom: 1px solid #000;
+        outline: none;
+        margin-left: 10px;
+        width: 150px;
+        font-style: italic;
+        font-weight: bold;
+    }
+
+    /* Botones */
+    .btn-gold {
+        background-color: transparent;
+        border: 1px solid #d19643;
+        color: #d19643;
+        border-radius: 30px;
+        padding: 10px 30px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s;
+    }
+
+        .btn-gold:hover {
+            background-color: #d19643;
+            color: #000;
+            box-shadow: 0 0 15px rgba(209, 150, 67, 0.4);
+        }
+
+    .btn-outline-light-custom {
+        border: 1px solid #555;
+        color: #ccc;
+        border-radius: 30px;
+        padding: 10px 30px;
+        transition: all 0.3s;
+    }
+
+        .btn-outline-light-custom:hover {
+            border-color: red;
+            color: red;
+            background-color: rgba(255,255,255,0.05);
+        }
+</style>
+
+<div class="container mt-4 mb-5">
+    <div class="d-flex justify-content-center mb-3">
+        <h2 class="text-uppercase fw-bold">Editar Comanda</h2>
+    </div>
+
+    <!-- Contenedor Hoja -->
+    <div class="hoja-papel shadow-lg">
+
+        <form asp-action="Edit" method="post" id="formPedido">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <!-- ENCABEZADO -->
+            <div class="row align-items-end mb-2">
+                <div class="col-md-3">
+                    <label>Pedido No.</label>
+                    <input asp-for="PedidoNo" class="input-linea" readonly />
+                </div>
+                <div class="col-md-3">
+                    <label>Día:</label>
+                    <input asp-for="Dia" class="input-linea" type="date" />
+                </div>
+                <div class="col-md-3">
+                    <label>Hora:</label>
+                    <input asp-for="Hora" class="input-linea" type="time" />
+                </div>
+            </div>
+
+            <hr />
+
+            <!-- SECCIÓN 1 -->
+            <div class="row">
+                <!-- Arreglo -->
+                <div class="col-md-4">
+                    <h4>Tipo de Arreglo:</h4>
+                    @foreach (var tipo in stdArreglos)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="arrayArreglo" value="@tipo" id="arr_@tipo"
+                                   @(IsChecked(Model.TipoArreglo, tipo) ? "checked" : "")>
+                            <label class="form-check-label" for="arr_@tipo">@tipo</label>
+                        </div>
+                    }
+                </div>
+
+                <!-- Envoltura -->
+                <div class="col-md-4">
+                    <h4>Envoltura:</h4>
+                    @foreach (var env in stdEnvolturas)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="arrayEnvoltura" value="@env" id="env_@env"
+                                   @(IsChecked(Model.Envoltura, env) ? "checked" : "")>
+                            <label class="form-check-label" for="env_@env">@env</label>
+                        </div>
+                    }
+                </div>
+
+                <!-- Color Arreglo -->
+                <div class="col-md-4">
+                    <h4>Color:</h4>
+                    @foreach (var col in stdColoresArr)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="arrayColorArreglo" value="@col" id="col_@col"
+                                   @(IsChecked(Model.ColorArreglo, col) ? "checked" : "")>
+                            <label class="form-check-label" for="col_@col">@col</label>
+                        </div>
+                    }
+                    <!-- OTRO -->
+                    @{
+                        bool isOtroColArr = IsChecked(Model.ColorArreglo, "Otro");
+                        string valOtroColArr = GetCustomValue(Model.ColorArreglo, stdColoresArr);
+                    }
+                    <div class="form-check d-flex align-items-center">
+                        <input class="form-check-input" type="checkbox" name="arrayColorArreglo" value="Otro" id="chkOtroColorArr"
+                               onchange="toggleOtro(this, 'inputOtroColorArr')" @(isOtroColArr ? "checked" : "")>
+                        <label class="form-check-label ms-1" for="chkOtroColorArr">Otro</label>
+                        <input type="text" name="arrayColorArreglo" id="inputOtroColorArr"
+                               class="input-otro @(isOtroColArr ? "" : "d-none")"
+                               value="@valOtroColArr" placeholder="Especifique..." />
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4"></div>
+
+            <!-- SECCIÓN 2 -->
+            <div class="row">
+                <!-- Flores -->
+                <div class="col-md-6">
+                    <h4>Tipo de flor / Cantidad:</h4>
+                    @foreach (var flor in stdFlores)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="arrayFlores" value="@flor" id="flor_@flor"
+                                   @(IsChecked(Model.ResumenFlores, flor) ? "checked" : "")>
+                            <label class="form-check-label" for="flor_@flor">@flor</label>
+                        </div>
+                    }
+                    <!-- OTRO -->
+                    @{
+                        bool isOtroFlor = IsChecked(Model.ResumenFlores, "Otro");
+                        string valOtroFlor = GetCustomValue(Model.ResumenFlores, stdFlores);
+                    }
+                    <div class="form-check d-flex align-items-center">
+                        <input class="form-check-input" type="checkbox" name="arrayFlores" value="Otro" id="chkOtroFlor"
+                               onchange="toggleOtro(this, 'inputOtroFlor')" @(isOtroFlor ? "checked" : "")>
+                        <label class="form-check-label ms-1" for="chkOtroFlor">Otro</label>
+                        <input type="text" name="arrayFlores" id="inputOtroFlor"
+                               class="input-otro @(isOtroFlor ? "" : "d-none")"
+                               value="@valOtroFlor" placeholder="Especifique..." />
+                    </div>
+                </div>
+
+                <!-- Color Flor -->
+                <div class="col-md-6">
+                    <h4>Color:</h4>
+                    @foreach (var cflor in stdColoresFlor)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="arrayColorFlor" value="@cflor" id="cflor_@cflor"
+                                   @(IsChecked(Model.ColorFlor, cflor) ? "checked" : "")>
+                            <label class="form-check-label" for="cflor_@cflor">@cflor</label>
+                        </div>
+                    }
+                    <!-- OTRO -->
+                    @{
+                        bool isOtroColFlor = IsChecked(Model.ColorFlor, "Otro");
+                        string valOtroColFlor = GetCustomValue(Model.ColorFlor, stdColoresFlor);
+                    }
+                    <div class="form-check d-flex align-items-center">
+                        <input class="form-check-input" type="checkbox" name="arrayColorFlor" value="Otro" id="chkOtroColorFlor"
+                               onchange="toggleOtro(this, 'inputOtroColorFlor')" @(isOtroColFlor ? "checked" : "")>
+                        <label class="form-check-label ms-1" for="chkOtroColorFlor">Otro</label>
+                        <input type="text" name="arrayColorFlor" id="inputOtroColorFlor"
+                               class="input-otro @(isOtroColFlor ? "" : "d-none")"
+                               value="@valOtroColFlor" placeholder="Especifique..." />
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4"></div>
+
+            <!-- SECCIÓN 3 -->
+            <div class="mb-3">
+                <h4>Especificación / mensaje:</h4>
+                <textarea asp-for="Especificacion" class="input-linea" rows="2" style="border: none; border-bottom: 2px solid #000; resize: none;"></textarea>
+            </div>
+
+            <hr />
+
+            <!-- SECCIÓN 4 -->
+            <div class="row">
+                <div class="col-md-5">
+                    <h4>Tipo de entrega:</h4>
+                    @foreach (var ent in stdEntregas)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="arrayEntrega" value="@ent"
+                                   @(IsChecked(Model.TipoEntrega, ent) ? "checked" : "")>
+                            <label class="form-check-label">@ent</label>
+                        </div>
+                    }
+                </div>
+                <div class="col-md-7">
+                    <div class="d-flex align-items-end mb-2">
+                        <label style="white-space: nowrap; margin-right: 10px;">Dirección:</label>
+                        <input asp-for="Direccion" class="input-linea" />
+                    </div>
+                    <div class="input-linea mb-2" style="height: 30px;"></div>
+                    <div class="input-linea mb-2" style="height: 30px;"></div>
+                </div>
+            </div>
+
+            <div class="mt-3"></div>
+
+            <!-- SECCIÓN 5: Datos Cliente -->
+            <div class="row align-items-end">
+                <div class="col-12 mb-2 d-flex">
+                    <label style="width: 80px;">Nombre:</label>
+                    <input asp-for="Nombre" class="input-linea" required />
+                </div>
+            </div>
+
+            <div class="row align-items-end">
+                <div class="col-md-7 mb-2 d-flex">
+                    <label style="width: 90px;">Teléfono:</label>
+                    <input asp-for="Telefono" class="input-linea" />
+                </div>
+                <div class="col-md-5 mb-2 d-flex justify-content-end align-items-end">
+                    <label style="white-space: nowrap; margin-right: 10px;">Envío $</label>
+                    <input asp-for="CostoEnvio" id="CostoEnvio" class="input-linea text-end" type="number" step="0.01" style="width: 120px;" />
+                </div>
+            </div>
+
+            <div class="mt-4"></div>
+
+            <!-- SECCIÓN 6: Totales -->
+            <div class="row align-items-end">
+                <div class="col-md-4 d-flex align-items-end">
+                    <label class="me-2 fs-5">Total $</label>
+                    <input asp-for="Total" id="Total" class="input-linea text-end fs-5" type="number" step="0.01" />
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <label class="me-2 fs-5">Abono $</label>
+                    <input asp-for="Abono" id="Abono" class="input-linea text-end fs-5" type="number" step="0.01" />
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <label class="me-2 fs-5 fw-bold">Restan $</label>
+                    <input asp-for="Restan" id="Restan" class="input-linea text-end fw-bold text-danger fs-5" type="number" step="0.01" readonly />
+                </div>
+            </div>
+
+            <!-- Botones -->
+            <div class="text-center mt-5 d-flex justify-content-center gap-3">
+                <button type="submit" class="btn-gold">Guardar Cambios</button>
+                <a asp-action="Index" class="btn btn-outline-light-custom text-decoration-none pt-2">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        // Mostrar/Ocultar otro
+        function toggleOtro(checkbox, inputId) {
+            const input = document.getElementById(inputId);
+            if (checkbox.checked) {
+                input.classList.remove('d-none');
+                input.focus();
+            } else {
+                input.classList.add('d-none');
+                input.value = '';
+            }
+        }
+
+        // Cálculos 
+        function calcularRestante() {
+            const total = parseFloat(document.getElementById('Total').value) || 0;
+            const abono = parseFloat(document.getElementById('Abono').value) || 0;
+            const envio = parseFloat(document.getElementById('CostoEnvio').value) || 0;
+
+            let totalGeneral = total + envio;
+            let diferencia = totalGeneral - abono;
+            let restante = Math.max(0, diferencia);
+
+            document.getElementById('Restan').value = restante.toFixed(2);
+        }
+
+        document.getElementById('Total').addEventListener('input', calcularRestante);
+        document.getElementById('Abono').addEventListener('input', calcularRestante);
+        document.getElementById('CostoEnvio').addEventListener('input', calcularRestante);
+
+        // Ejecutar calculo al cargar para asegurar que el restante sea correcto al abrir la edición
+        document.addEventListener('DOMContentLoaded', calcularRestante);
+    </script>
+}
